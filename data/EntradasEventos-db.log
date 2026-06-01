@@ -1,0 +1,23 @@
+/*C1*/SET SCHEMA SYSTEM_LOBS
+INSERT INTO BLOCKS VALUES(0,2147483647,0)
+COMMIT
+/*C2*/SET SCHEMA PUBLIC
+DISCONNECT
+/*C3*/SET SCHEMA PUBLIC
+create table Cupon (oid varchar(32) not null, activo boolean not null, codigo varchar(10), fechaVigencia date, porcentajeDescuento numeric(19,2), primary key (oid))
+create table Evento (oid varchar(32) not null, descripcion varchar(255), fecha date, hora time, lugar varchar(100), nombre varchar(100), primary key (oid))
+create table IMAGES (ID varchar(32) not null, GALLERY varchar(32), image varbinary(16777216), primary key (ID))
+create table Localidad (oid varchar(32) not null, capacidad integer not null, nombre varchar(50), precio numeric(19,2), stock integer not null, evento_oid varchar(32) not null, primary key (oid))
+create table OXDISCUSSIONCOMMENTS (id varchar(32) not null, "COMMENT" clob(16777216), discussionId varchar(32), time timestamp, userName varchar(30), primary key (id))
+create table Ticket (oid varchar(32) not null, codigoQR varchar(100), estado integer, localidad_oid varchar(32) not null, venta_oid varchar(32) not null, primary key (oid))
+create table Usuario (oid varchar(32) not null, email varchar(50), nombre varchar(50), rol integer, primary key (oid))
+create table Venta (oid varchar(32) not null, fecha date, total numeric(19,2), cupon_oid varchar(32), usuario_oid varchar(32) not null, primary key (oid))
+/*C4*/SET SCHEMA PUBLIC
+create index IDXbhlx4vunn24ym1tbrlgq8g30m on OXDISCUSSIONCOMMENTS (discussionId)
+/*C3*/alter table Localidad add constraint FKcu62kyhn10n1ey7wpidilfxkd foreign key (evento_oid) references Evento
+alter table Ticket add constraint FKkc7b1ou880w0uxc9lvdhplvhr foreign key (localidad_oid) references Localidad
+alter table Ticket add constraint FK1qdqjf5s29tpj0do8kjnpv1jl foreign key (venta_oid) references Venta
+alter table Venta add constraint FK2oqu76uhlt3ewbu0clrhc868t foreign key (cupon_oid) references Cupon
+alter table Venta add constraint FKji3p3tt9mk85sqi99c2fnwhnt foreign key (usuario_oid) references Usuario
+/*C4*/INSERT INTO CUPON VALUES('4028800d9e84ddec019e84de80440000',TRUE,'001','2026-07-01',25.00)
+COMMIT
