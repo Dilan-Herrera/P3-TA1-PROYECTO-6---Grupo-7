@@ -1,6 +1,5 @@
 package com.tuempresa.entradaseventos.EntradasEventos.modelo;
 
-import java.time.*;
 import java.util.*;
 import javax.persistence.*;
 
@@ -9,6 +8,7 @@ import lombok.*;
 
 @Entity @Getter @Setter
 public class Evento extends Identificable {
+
     @Column(length=100) @Required
     String nombre;
 
@@ -16,10 +16,14 @@ public class Evento extends Identificable {
     String descripcion;
 
     @Required
-    LocalDate fecha;
+    @DefaultValueCalculator(org.openxava.calculators.CurrentDateCalculator.class)
+    @Temporal(TemporalType.DATE)
+    Date fecha;
 
     @Required
-    LocalTime hora;
+    @Stereotype("HORA")
+    @Column(length=5)
+    String hora;
 
     @Column(length=100) @Required
     String lugar;

@@ -1,10 +1,8 @@
 package com.tuempresa.entradaseventos.EntradasEventos.modelo;
 
-import java.time.*;
 import java.util.*;
 import java.math.*;
 import javax.persistence.*;
-
 import org.openxava.annotations.*;
 import lombok.*;
 
@@ -13,8 +11,8 @@ import lombok.*;
 public class Venta extends Identificable {
 
     @Required
-    @DefaultValueCalculator(org.openxava.calculators.CurrentLocalDateCalculator.class)
-    LocalDate fecha;
+    @DefaultValueCalculator(org.openxava.calculators.CurrentDateCalculator.class)
+    Date fecha;
 
     @ManyToOne(fetch=FetchType.LAZY, optional=false)
     @DescriptionsList(descriptionProperties="nombre")
@@ -25,11 +23,11 @@ public class Venta extends Identificable {
     Cupon cupon;
 
     @OneToMany(mappedBy="venta", cascade=CascadeType.ALL)
-    @ListProperties("localidad.evento.nombre, localidad.nombre, estado")
+    @ListProperties("localidad.nombre, precioFinal, estado")
     Collection<Ticket> tickets;
 
     @ReadOnly
     @Money
-    @Calculation("sum(tickets.localidad.precio)") // Suma el precio de la localidad de cada ticket
+    @Calculation("sum(tickets.precioFinal)")
     BigDecimal total;
 }

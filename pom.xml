@@ -35,12 +35,12 @@
 		internet por la dependencia maven para tu base de datos y añádela
 		aquí tu mismo.
 		-->
-		
+
 
 		<dependency>
 			<groupId>com.mysql</groupId>
-			<artifactId>mysql-connector-j</artifactId>		
-    		<version>9.6.0</version>
+			<artifactId>mysql-connector-j</artifactId>
+			<version>8.0.33</version>
 		</dependency>
 
 		
